@@ -9,7 +9,7 @@ import pytest
 # Add parent directory to path so we can import showexif
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from showexif import print_exif_info
+from showexif import __version__, print_exif_info
 
 
 class TestFileNotFound:
@@ -159,6 +159,18 @@ class TestCLI:
         assert result.returncode == 0
         assert "--image_path" in result.stdout
         assert "EXIF" in result.stdout or "imagem" in result.stdout
+
+    def test_version_without_image(self):
+        """Show the application version without requiring a file."""
+        result = subprocess.run(
+            [sys.executable, "showexif.py", "--version"],
+            capture_output=True,
+            text=True,
+            cwd=os.path.join(os.path.dirname(__file__), ".."),
+        )
+        assert result.returncode == 0
+        assert result.stdout.strip() == f"ShowExif {__version__}"
+        assert result.stderr == ""
 
     def test_missing_required_argument(self):
         """Should exit with error when --image_path is not provided."""
