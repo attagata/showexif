@@ -200,8 +200,11 @@ Replace `<file_path>` with the absolute or relative path to the file you want to
 
 | Argument | Required | Description |
 |---|---|---|
-| `--image_path` | Yes | The path to the image or video file to analyze |
+| `--image_path` | Only for analysis | The path to the image or video file to analyze |
+| `--version` | No | Print the ShowExif version and exit without opening a file |
 | `-h`, `--help` | No | Show the help message and exit |
+
+To include the application version in a bug report, run `python3 showexif.py --version`. This reports ShowExif's version, not the version of ExifTool.
 
 #### Viewing Help
 
@@ -214,12 +217,13 @@ python3 showexif.py --help
 Output:
 
 ```
-usage: showexif.py [-h] --image_path IMAGE_PATH
+usage: showexif.py [-h] [--version] --image_path IMAGE_PATH
 
-Exibir informacoes EXIF de uma imagem.
+Exibir informações EXIF de uma imagem.
 
 options:
   -h, --help            show this help message and exit
+  --version             Exibir a versão do ShowExif e sair
   --image_path IMAGE_PATH
                         Caminho para o arquivo de imagem
 ```

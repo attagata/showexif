@@ -2,6 +2,8 @@ import os
 import argparse
 import exiftool
 
+__version__ = "1.1.0"
+
 def print_exif_info(image_path):
     if not os.path.exists(image_path):
         print(f"Erro: Arquivo não encontrado: '{image_path}'")
@@ -35,6 +37,10 @@ def print_exif_info(image_path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Exibir informações EXIF de uma imagem.')
+    parser.add_argument(
+        '--version', action='version', version=f'ShowExif {__version__}',
+        help='Exibir a versão do ShowExif e sair',
+    )
     parser.add_argument('--image_path', required=True, help='Caminho para o arquivo de imagem')
     args = parser.parse_args()
 
